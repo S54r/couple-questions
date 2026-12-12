@@ -1,4 +1,23 @@
 (function () {
+  const DEFAULT_I18N = {
+    lang: "en",
+    cardCounterTemplate: "Card {num} / {total}",
+    followupOpen: "Go one layer deeper →",
+    followupClose: "Hide follow-up prompt",
+    favSaveLabel: "Save question for tonight",
+    favRemoveLabel: "Remove from saved favorites",
+    shareTitle: "Couple Questions — Draw a Card Together",
+    shareTextTemplate: "Let's answer this one tonight: \"{text}\"",
+    sharedFeedback: "Shared with your partner.",
+    copiedFeedbackTemplate: "Link copied (#q={id}) — paste it into a message to your partner.",
+    promptCopyLabel: "Copy this link to send to your partner:",
+    ledgerCountTemplate: "{n} questions",
+    removedFavFeedback: "Removed from tonight's saved cards.",
+    savedFavFeedbackTemplate: "Saved Card #{num} to this browser.",
+    defaultCardIndex: 11
+  };
+
+  const i18n = { ...DEFAULT_I18N, ...(window.COUPLE_I18N || {}) };
   const deck = window.COUPLE_DECK || [];
   const cardEl = document.getElementById("active-card");
   if (!cardEl || !deck.length) return;
@@ -19,7 +38,7 @@
   const ledgerEl = document.getElementById("question-ledger");
   const ledgerCountEl = document.getElementById("ledger-count");
 
-  const FAV_KEY = "couple_deck_favorites_v1";
+  const FAV_KEY = i18n.lang === "en" ? "couple_deck_favorites_v1" : `couple_deck_favorites_v1_${i18n.lang}`;
   let favorites = new Set();
   try {
     const saved = JSON.parse(localStorage.getItem(FAV_KEY) || "[]");
@@ -27,7 +46,7 @@
   } catch (_) {}
 
   let activeMood = "all";
-  let currentCard = deck[11]; // Start on #12 ("What do you notice about me...")
+  let currentCard = deck[Math.min(i18n.defaultCardIndex, deck.length - 1)] || deck[0];
   let seenIds = new Set();
   let feedbackTimer = null;
 
@@ -37,7 +56,7 @@
       const saved = deck.filter((c) => favorites.has(c.id));
       return saved.length ? saved : deck;
     }
-    return deck.filter((c) => c.mood === activeMood);
+    return deck.filter((c) => (c.moodKey || c.mood) === activeMood);
   }
 
   function saveFavorites() {
@@ -56,17 +75,19 @@
 
     const updateDom = () => {
       moodTagEl.textContent = card.mood;
-      counterEl.textContent = `Card ${formatNum(card.id)} / ${deck.length}`;
+      counterEl.textContent = i18n.cardCounterTemplate
+        .replace("{num}", formatNum(card.id))
+        .replace("{total}", deck.length);
       questionEl.textContent = card.text;
       followupText.textContent = card.followUp;
       ritualEl.textContent = card.ritual;
       followupWrap.classList.remove("is-open");
       followupBtn.setAttribute("aria-expanded", "false");
-      followupBtn.textContent = "Go one layer deeper →";
+      followupBtn.textContent = i18n.followupOpen;
 
       const isFav = favorites.has(card.id);
       favBtn.setAttribute("aria-pressed", String(isFav));
-      favBtn.setAttribute("aria-label", isFav ? "Remove from saved favorites" : "Save question for tonight");
+      favBtn.setAttribute("aria-label", isFav ? i18n.favRemoveLabel : i18n.favSaveLabel);
     };
 
     if (animate) {
@@ -102,16 +123,16 @@
 
   async function shareCurrent() {
     const shareUrl = `${window.location.origin}${window.location.pathname}#q=${currentCard.id}`;
-    const shareText = `Let's answer this one tonight: "${currentCard.text}"`;
+    const shareText = i18n.shareTextTemplate.replace("{text}", currentCard.text);
 
     if (navigator.share) {
       try {
         await navigator.share({
-          title: "Couple Questions — Draw a Card Together",
+          title: i18n.shareTitle,
           text: shareText,
           url: shareUrl
         });
-        showFeedback("Shared with your partner.");
+        showFeedback(i18n.sharedFeedback);
         return;
       } catch (err) {
         if (err && err.name === "AbortError") return;
@@ -120,16 +141,18 @@
 
     try {
       await navigator.clipboard.writeText(`${shareText} ${shareUrl}`);
-      showFeedback(`Link copied (#q=${currentCard.id}) — paste it into a message to your partner.`);
+      showFeedback(i18n.copiedFeedbackTemplate.replace("{id}", currentCard.id));
     } catch (_) {
-      window.prompt("Copy this link to send to your partner:", shareUrl);
+      window.prompt(i18n.promptCopyLabel, shareUrl);
     }
   }
 
   function renderLedger() {
     if (!ledgerEl) return;
-    const pool = activeMood === "all" ? deck : deck.filter((c) => c.mood === activeMood);
-    if (ledgerCountEl) ledgerCountEl.textContent = `${pool.length} questions`;
+    const pool = activeMood === "all" ? deck : deck.filter((c) => (c.moodKey || c.mood) === activeMood);
+    if (ledgerCountEl) {
+      ledgerCountEl.textContent = i18n.ledgerCountTemplate.replace("{n}", pool.length);
+    }
 
     ledgerEl.innerHTML = pool.map((c) => `
       <div class="q-row">
@@ -155,16 +178,16 @@
   followupBtn.addEventListener("click", () => {
     const open = followupWrap.classList.toggle("is-open");
     followupBtn.setAttribute("aria-expanded", String(open));
-    followupBtn.textContent = open ? "Hide follow-up prompt" : "Go one layer deeper →";
+    followupBtn.textContent = open ? i18n.followupClose : i18n.followupOpen;
   });
 
   favBtn.addEventListener("click", () => {
     if (favorites.has(currentCard.id)) {
       favorites.delete(currentCard.id);
-      showFeedback("Removed from tonight's saved cards.");
+      showFeedback(i18n.removedFavFeedback);
     } else {
       favorites.add(currentCard.id);
-      showFeedback(`Saved Card #${formatNum(currentCard.id)} to this browser.`);
+      showFeedback(i18n.savedFavFeedbackTemplate.replace("{num}", formatNum(currentCard.id)));
     }
     saveFavorites();
     favBtn.setAttribute("aria-pressed", String(favorites.has(currentCard.id)));
@@ -211,7 +234,7 @@
   }
 
   if (!loadFromHash(true)) {
-    renderCard(deck[11], false);
+    renderCard(currentCard, false);
   }
   renderLedger();
   window.addEventListener("hashchange", () => loadFromHash(false));

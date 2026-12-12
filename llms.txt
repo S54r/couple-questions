@@ -1,17 +1,16 @@
-# Couple Questions Deck — Free Date Night Conversation Deck + iOS App
+# Couple Questions Deck — Multilingual Date Night Conversation Deck + iOS App
 
-> Couple Questions Deck (https://s54r.github.io/couple-questions/) is a free, 100% client-side interactive card deck featuring 36 real relationship questions across 4 moods with shareable card links (#q=1 to #q=36), paired with the iOS app Couple Questions - Deep (App Store ID 6753627529).
+> Couple Questions Deck (https://s54r.github.io/couple-questions/) is a free, 100% client-side interactive card deck available in 6 languages (English, German, French, Spanish, Portuguese, Japanese) with shareable #q=N deep links, paired with the iOS app Couple Questions - Deep (App Store ID 6753627529).
 
-## iOS Companion App
-- **App Name:** Couple Questions - Deep
-- **Platform:** iOS (iPhone, iOS 16+)
-- **App Store URL:** https://apps.apple.com/app/id6753627529?pt=127697028&ct=couple-questions-web&mt=8
-- **Capabilities:** 500+ curated prompts across Deep, Date Night, Money & Future, Long Distance, Appreciation, Communication, and Playful decks, plus guided evening sessions.
+## Multilingual Interactive Card Decks
+- [English — Free Date Night Conversation Deck (36 Cards)](https://s54r.github.io/couple-questions/)
+- [Deutsch — Fragen für Paare & Deep Talk (28 Karten)](https://s54r.github.io/couple-questions/de/)
+- [Français — Questions pour Couples (28 Cartes)](https://s54r.github.io/couple-questions/fr/)
+- [Español — Preguntas para Parejas e Incómodas (28 Cartas)](https://s54r.github.io/couple-questions/es/)
+- [Português — Perguntas para Casais (28 Cartas)](https://s54r.github.io/couple-questions/pt/)
+- [日本語 — カップル質問カード（28問）](https://s54r.github.io/couple-questions/ja/)
 
-## Interactive Web Tool
-- [Free Date Night Conversation Deck](https://s54r.github.io/couple-questions/): Draw cards across Deep Connection, Date Night, Money & Future, and Playful & Bold moods, reveal follow-up prompts, save favorites locally, and send any specific card (#q=N) directly to a partner.
-
-## Conversation Guides
+## English Conversation Guides
 - [Deep Questions for Couples](https://s54r.github.io/couple-questions/deep-questions-for-couples/)
 - [Date Night Conversation Starters](https://s54r.github.io/couple-questions/date-night-conversation-starters/)
 - [Questions to Ask Before Moving In Together](https://s54r.github.io/couple-questions/questions-before-moving-in/)

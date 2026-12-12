@@ -1,10 +1,82 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://s54r.github.io/couple-questions/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://s54r.github.io/couple-questions/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://s54r.github.io/couple-questions/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://s54r.github.io/couple-questions/fr/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://s54r.github.io/couple-questions/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://s54r.github.io/couple-questions/pt/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://s54r.github.io/couple-questions/ja/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://s54r.github.io/couple-questions/"/>
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://s54r.github.io/couple-questions/de/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://s54r.github.io/couple-questions/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://s54r.github.io/couple-questions/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://s54r.github.io/couple-questions/fr/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://s54r.github.io/couple-questions/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://s54r.github.io/couple-questions/pt/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://s54r.github.io/couple-questions/ja/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://s54r.github.io/couple-questions/"/>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://s54r.github.io/couple-questions/fr/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://s54r.github.io/couple-questions/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://s54r.github.io/couple-questions/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://s54r.github.io/couple-questions/fr/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://s54r.github.io/couple-questions/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://s54r.github.io/couple-questions/pt/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://s54r.github.io/couple-questions/ja/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://s54r.github.io/couple-questions/"/>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://s54r.github.io/couple-questions/es/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://s54r.github.io/couple-questions/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://s54r.github.io/couple-questions/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://s54r.github.io/couple-questions/fr/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://s54r.github.io/couple-questions/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://s54r.github.io/couple-questions/pt/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://s54r.github.io/couple-questions/ja/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://s54r.github.io/couple-questions/"/>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://s54r.github.io/couple-questions/pt/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://s54r.github.io/couple-questions/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://s54r.github.io/couple-questions/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://s54r.github.io/couple-questions/fr/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://s54r.github.io/couple-questions/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://s54r.github.io/couple-questions/pt/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://s54r.github.io/couple-questions/ja/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://s54r.github.io/couple-questions/"/>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://s54r.github.io/couple-questions/ja/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://s54r.github.io/couple-questions/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://s54r.github.io/couple-questions/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://s54r.github.io/couple-questions/fr/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://s54r.github.io/couple-questions/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://s54r.github.io/couple-questions/pt/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://s54r.github.io/couple-questions/ja/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://s54r.github.io/couple-questions/"/>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
   </url>
   <url>
     <loc>https://s54r.github.io/couple-questions/deep-questions-for-couples/</loc>

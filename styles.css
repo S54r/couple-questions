@@ -960,3 +960,104 @@ p {
     width: 100%;
   }
 }
+
+/* Multilingual Switcher & Japanese Typography */
+html[lang="ja"] {
+  --font-serif: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
+  --font-sans: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.lang-bar {
+  background: var(--paper-warm);
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.78rem;
+}
+
+.lang-bar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-block: 6px;
+}
+
+.lang-label {
+  color: var(--ink-faint);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  font-size: 0.7rem;
+  white-space: nowrap;
+}
+
+.lang-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.lang-links::-webkit-scrollbar {
+  display: none;
+}
+
+.lang-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 999px;
+  color: var(--ink-secondary);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.76rem;
+  white-space: nowrap;
+  border: 1px solid transparent;
+  transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out), border-color 150ms var(--ease-out);
+}
+
+.lang-link:hover {
+  background: var(--card);
+  color: var(--ink);
+  border-color: var(--rule-strong);
+}
+
+.lang-link[aria-current="true"] {
+  background: var(--crimson);
+  color: var(--card);
+  border-color: var(--crimson);
+}
+
+.footer-langs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.footer-langs a {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--rule-strong);
+  color: var(--ink-secondary);
+  background: var(--card);
+}
+
+.footer-langs a[aria-current="true"] {
+  background: var(--crimson);
+  color: var(--card);
+  border-color: var(--crimson);
+}
+
+@media (max-width: 680px) {
+  .lang-label {
+    display: none;
+  }
+  .lang-bar-inner {
+    justify-content: flex-start;
+  }
+}
